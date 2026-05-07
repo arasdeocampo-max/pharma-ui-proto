@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-page="sales" data-role="staff">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PharmaSys | Sales POS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/css/styles.css" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+  <div id="appShell"></div>
+  <main class="main-content">
+    <div class="container-fluid p-4 p-lg-5">
+      <section class="sales-kiosk-shell">
+        <div class="sales-kiosk-topbar">
+          <div class="sales-kiosk-brand">
+            <span class="sales-kiosk-brand-icon"><i class="bi bi-grid-1x2-fill"></i></span>
+            <div>
+              <strong>PharmaSys POS</strong>
+              <small>Counter workspace</small>
+            </div>
+          </div>
+          <div class="sales-summary-chip"><i class="bi bi-receipt-cutoff me-2"></i>Today: 0 transactions | PHP 0.00</div>
+        </div>
+
+        <div class="sales-kiosk-layout">
+          <aside class="sales-category-pane">
+            <div class="sales-pane-title">
+              <span class="eyebrow">Browse</span>
+              <h6 class="fw-bold mb-0">Categories</h6>
+            </div>
+            <div class="sales-category-list" id="salesCategoryList"></div>
+          </aside>
+
+          <section class="sales-products-pane">
+            <div class="sales-products-toolbar">
+              <div>
+                <h5 class="fw-bold mb-1">Product search</h5>
+                <p class="text-muted mb-0">Tap a product card to send it straight into the cart.</p>
+              </div>
+              <div class="search-chip"><i class="bi bi-grid-3x3-gap me-2"></i>Kiosk catalog</div>
+            </div>
+            <div class="input-group sales-search-bar">
+              <span class="input-group-text bg-white border-end-0"><i class="bi bi-search"></i></span>
+              <input type="text" id="salesSearch" class="form-control border-start-0" placeholder="Search product name or barcode">
+            </div>
+            <div class="sales-product-scroll">
+              <div class="row g-2 g-xl-3" id="salesProductGrid"></div>
+            </div>
+          </section>
+
+          <aside class="sales-checkout-pane">
+            <div class="sales-checkout-card">
+              <div class="sales-checkout-header">
+                <div>
+                  <h5 class="fw-bold mb-1">Cart</h5>
+                  <p class="text-muted mb-0">Review items and finish the sale.</p>
+                </div>
+                <button class="btn btn-light btn-sm sales-clear-btn" id="clearCartBtn"><i class="bi bi-trash3 me-1"></i>Clear</button>
+              </div>
+              <div class="sales-checkout-body">
+                <div class="table-responsive sales-cart-table-wrap">
+                  <table class="table modern-table align-middle" id="cartTable"></table>
+                </div>
+                <div class="sales-payment-panel">
+                  <div class="d-flex flex-column gap-3">
+                    <div>
+                      <h5 class="fw-bold mb-1">Payment Summary</h5>
+                      <p class="text-muted mb-0">Fast cashier controls always ready below.</p>
+                    </div>
+                    <div class="summary-tile"><span>Subtotal</span><strong id="subtotalValue">PHP 0.00</strong></div>
+                    <div>
+                      <label class="form-label fw-semibold mb-2">Discount (PHP)</label>
+                      <input type="number" class="form-control form-control-sm" id="discountInput" placeholder="0.00" min="0" step="0.01">
+                    </div>
+                    <div class="summary-tile"><span>Discount</span><strong id="discountValue">PHP 0.00</strong></div>
+                    <div class="summary-tile total"><span>Total</span><strong id="totalValue">PHP 0.00</strong></div>
+                    <div>
+                      <label class="form-label fw-semibold mb-2">Payment Method</label>
+                      <div class="d-flex gap-3 flex-wrap">
+                        <div class="form-check">
+                          <input class="form-check-input" type="radio" name="paymentMethod" id="cashRadio" value="cash" checked>
+                          <label class="form-check-label" for="cashRadio">Cash</label>
+                        </div>
+                        <div class="form-check">
+                          <input class="form-check-input" type="radio" name="paymentMethod" id="onlineRadio" value="online">
+                          <label class="form-check-label" for="onlineRadio">Online Transaction</label>
+                        </div>
+                      </div>
+                    </div>
+                    <div id="cashSection">
+                      <label class="form-label fw-semibold">Payment input</label>
+                      <input type="number" class="form-control form-control-lg" id="paymentInput" placeholder="Enter cash amount">
+                      <div class="summary-tile change mt-2"><span>Change</span><strong id="changeValue">PHP 0.00</strong></div>
+                    </div>
+                    <div id="onlineSection" style="display: none;">
+                      <button class="btn btn-success btn-lg w-100" id="confirmOnlineBtn">Confirm Online Payment</button>
+                    </div>
+                    <button class="btn btn-primary btn-lg sales-checkout-btn" id="generateReceiptBtn"><i class="bi bi-printer me-2"></i>Generate Receipt</button>
+                  </div>
+                </div>
+                <div class="sales-history-panel">
+                  <div class="sales-history-header">
+                    <div>
+                      <h5 class="fw-bold mb-1">Recent Transactions</h5>
+                      <p class="text-muted mb-0">Open previous sale details anytime.</p>
+                    </div>
+                  </div>
+                  <div class="sales-history-list" id="salesHistoryList"></div>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="modal fade" id="receiptModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 rounded-4">
+        <div class="modal-header border-0">
+          <h5 class="modal-title fw-bold">Receipt Preview</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="receiptContent" class="receipt-card"></div>
+        </div>
+        <div class="modal-footer border-0">
+          <button class="btn btn-light rounded-pill" data-bs-dismiss="modal">Close</button>
+          <button class="btn btn-primary rounded-pill" id="printReceiptBtn"><i class="bi bi-printer me-2"></i>Print Receipt</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/mock-data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
